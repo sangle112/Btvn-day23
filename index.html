@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài tập về nhà Day 23</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .input-wrap {
+        position: relative;
+      }
+      .status-icon {
+        position: absolute;
+        right: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-purple-600 flex items-center justify-center p-6">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-8">
+      <h1 class="text-2xl font-extrabold mb-6">Create a new account</h1>
+      <form id="registerForm" novalidate>
+        <!-- Username -->
+        <label class="block mb-3">
+          <div class="text-sm font-medium text-slate-700 mb-2">Username</div>
+          <div class="input-wrap">
+            <input
+              id="username"
+              type="text"
+              placeholder="adminweb"
+              class="w-full border rounded-md px-4 py-3 pr-12 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-purple-300"
+            />
+            <span id="uStatus" class="status-icon"></span>
+          </div>
+          <p id="uError" class="text-xs text-red-600 mt-1 hidden">
+            Username phải có ít nhất 5 ký tự.
+          </p>
+        </label>
+
+        <!-- Email -->
+        <label class="block mb-3">
+          <div class="text-sm font-medium text-slate-700 mb-2">Email</div>
+          <div class="input-wrap">
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              class="w-full border rounded-md px-4 py-3 pr-12 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-purple-300"
+            />
+            <span id="eStatus" class="status-icon"></span>
+          </div>
+          <p id="eError" class="text-xs text-red-600 mt-1 hidden">
+            Email không hợp lệ.
+          </p>
+        </label>
+
+        <!-- Password -->
+        <label class="block mb-3">
+          <div class="text-sm font-medium text-slate-700 mb-2">Password</div>
+          <div class="input-wrap">
+            <input
+              id="password"
+              type="password"
+              placeholder="••••••"
+              class="w-full border rounded-md px-4 py-3 pr-12 bg-white focus:outline-none focus:ring-2 focus:ring-purple-300"
+            />
+            <span id="pStatus" class="status-icon"></span>
+          </div>
+          <p id="pError" class="text-xs text-red-600 mt-1 hidden">
+            Mật khẩu phải từ 6 ký tự trở lên.
+          </p>
+        </label>
+
+        <!-- Confirm -->
+        <label class="block mb-6">
+          <div class="text-sm font-medium text-slate-700 mb-2">
+            Password Confirmation
+          </div>
+          <div class="input-wrap">
+            <input
+              id="confirm"
+              type="password"
+              placeholder="••••••"
+              class="w-full border rounded-md px-4 py-3 pr-12 bg-white focus:outline-none focus:ring-2 focus:ring-purple-300"
+            />
+            <span id="cStatus" class="status-icon"></span>
+          </div>
+          <p id="cError" class="text-xs text-red-600 mt-1 hidden">
+            Mật khẩu không khớp.
+          </p>
+        </label>
+
+        <button
+          id="submitBtn"
+          type="submit"
+          disabled
+          class="w-full bg-purple-600 text-white py-3 rounded-md font-medium disabled:opacity-60"
+        >
+          Create account
+        </button>
+
+        <p id="success" class="mt-4 text-sm text-green-700 hidden">
+          Đăng ký thành công! (ví dụ: gửi request lên server ở đây)
+        </p>
+      </form>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
